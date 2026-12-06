@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/summarize.py
 base_image: ubuntu:22.04
-gpu_required: no
+gpu_required: "no"
 data: bundled (EuRoC IMU + groundtruth CSVs and ORB-SLAM2 keyframe trajectories for 11 sequences, 109 MB, plus authors' result CSVs in data/experiments.zip)
 demo: runs experiment02 (Table II, ORB-SLAM2 KFs), experiment01 (Table I, GT poses, k=5..75) and experiment01c (Fig. 1 timings) on all 11 EuRoC sequences for 5 methods, prints tables vs authors' CSVs and paper values
 run_command: docker build --progress=plain -t osrr/dzunigan__imu_initialization:demo . && docker run --rm --name osrr_imuinit osrr/dzunigan__imu_initialization:demo
 result: success
-result_detail: 11 EuRoC seqs x 3 experiments x 5 methods: accuracy means match authors' CSVs (exp02 dev 1e-5%, exp01 max 0.17%) and paper Table I to 2-3 digits; proposed scale err 10.8% vs inertial-only 15.4% (exp02); solve 0.095 vs 0.293 ms (~3x) at 20 KFs, CPU, load ~6-8
+result_detail: "11 EuRoC seqs x 3 experiments x 5 methods: accuracy means match authors' CSVs (exp02 dev 1e-5%, exp01 max 0.17%) and paper Table I to 2-3 digits; proposed scale err 10.8% vs inertial-only 15.4% (exp02); solve 0.095 vs 0.293 ms (~3x) at 20 KFs, CPU, load ~6-8"
 fixes: none needed in code; Ceres 2.0.0 taken from Ubuntu 22.04 apt; MATLAB table scripts (string arrays, not Octave-compatible) ported to docker/summarize.py; per-experiment output dirs because experiment01 and experiment01c write the same CSV names
 image_size: 883 MB
 build_minutes: 2.5
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
