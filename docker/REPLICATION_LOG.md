@@ -111,7 +111,8 @@ Experiment 01c (paper Fig. 1), median solving time in ms, mean over sequences (l
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2021/repos/dzunigan__imu_initialization
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/dzunigan__imu_initialization.git
+cd dzunigan__imu_initialization
 docker build --progress=plain -t osrr/dzunigan__imu_initialization:demo .
 docker run --rm --name osrr_imuinit osrr/dzunigan__imu_initialization:demo                 # all 3 experiments, ~5 min
 docker run --rm -e EXPERIMENTS=exp02 -u $(id -u):$(id -g) -v $PWD/out:/out osrr/dzunigan__imu_initialization:demo   # ~20 s, CSVs kept
