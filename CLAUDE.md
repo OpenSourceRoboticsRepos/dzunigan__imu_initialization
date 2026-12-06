@@ -60,3 +60,10 @@ docker run --rm -e EXPERIMENTS=exp02 -u $(id -u):$(id -g) -v $PWD/out:/out osrr/
   unpacked to `/imu_init/reference`) and the paper's Table I/II averages. PASS = all CSVs produced, mean
   accuracy metrics within 5% of the authors' CSVs, and the proposed method beats inertial-only on scale (exp02).
 - Timing note: experiment02 time column includes preintegration, so it is not the paper's "Solve" time.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/dzunigan__imu_initialization:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/dzunigan__imu_initialization:demo osrr/dzunigan__imu_initialization:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
